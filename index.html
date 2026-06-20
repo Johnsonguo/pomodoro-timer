@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self';">
+  <title>番茄钟</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="container">
+    <!-- 计时器卡片 -->
+    <div class="timer-card">
+      <!-- 番茄计数指示器 -->
+      <div class="pomodoro-indicators" id="pomodoroIndicators">
+        <span class="indicator" data-index="0"></span>
+        <span class="indicator" data-index="1"></span>
+        <span class="indicator" data-index="2"></span>
+        <span class="indicator" data-index="3"></span>
+      </div>
+
+      <!-- 圆形进度环 -->
+      <div class="timer-ring-container">
+        <svg class="timer-ring" viewBox="0 0 200 200">
+          <circle class="ring-bg" cx="100" cy="100" r="90"></circle>
+          <circle class="ring-progress" id="ringProgress" cx="100" cy="100" r="90"></circle>
+        </svg>
+        <div class="timer-display">
+          <span class="timer-time" id="timerTime">25:00</span>
+          <span class="timer-label" id="timerLabel">工作中</span>
+        </div>
+      </div>
+
+      <!-- 控制按钮 -->
+      <div class="controls">
+        <button class="btn btn-secondary" id="resetBtn">重置</button>
+        <button class="btn btn-primary" id="startBtn">开始</button>
+        <button class="btn btn-secondary" id="skipBtn">跳过</button>
+      </div>
+    </div>
+
+    <!-- 统计卡片 -->
+    <div class="stats-card">
+      <div class="stat-item">
+        <span class="stat-value" id="todayPomodoros">0</span>
+        <span class="stat-label">今日番茄</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-value" id="todayMinutes">0</span>
+        <span class="stat-label">今日专注(分钟)</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-value" id="streakDays">0</span>
+        <span class="stat-label">连续天数</span>
+      </div>
+    </div>
+
+    <!-- 设置面板 -->
+    <div class="settings-card">
+      <h3 class="settings-title">设置</h3>
+
+      <div class="setting-item">
+        <label for="workDuration">工作时长</label>
+        <div class="slider-container">
+          <input type="range" id="workDuration" min="15" max="60" value="25">
+          <span class="slider-value" id="workDurationValue">25 分钟</span>
+        </div>
+      </div>
+
+      <div class="setting-item">
+        <label for="shortBreakDuration">短休息</label>
+        <div class="slider-container">
+          <input type="range" id="shortBreakDuration" min="3" max="15" value="5">
+          <span class="slider-value" id="shortBreakValue">5 分钟</span>
+        </div>
+      </div>
+
+      <div class="setting-item">
+        <label for="longBreakDuration">长休息</label>
+        <div class="slider-container">
+          <input type="range" id="longBreakDuration" min="15" max="30" value="15">
+          <span class="slider-value" id="longBreakValue">15 分钟</span>
+        </div>
+      </div>
+
+      <div class="setting-item">
+        <label for="longBreakInterval">长休息间隔</label>
+        <div class="slider-container">
+          <input type="range" id="longBreakInterval" min="2" max="6" value="4">
+          <span class="slider-value" id="intervalValue">4 个番茄</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="renderer.js"></script>
+</body>
+</html>

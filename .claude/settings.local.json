@@ -1,0 +1,27 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm install *)",
+      "Bash(timeout 10 npm start)",
+      "Bash(npm start *)",
+      "Bash(npx electron *)",
+      "Read(//Users/apple/.npm/_npx/1323dbbc85759269/node_modules/electron/**)",
+      "Read(//Users/apple/.npm/_npx/**)",
+      "Bash(pkill -f \"npm exec electron\")",
+      "Bash(./node_modules/.bin/electron .)",
+      "Bash(pkill -f \"npm install\")",
+      "Bash(pkill -f \"npm exec\")",
+      "Bash(\"/Users/apple/Cursor Project/first-cc/node_modules/.bin/electron\" --version)",
+      "Bash(node node_modules/electron/install.js)",
+      "Read(//Users/apple/Library/Caches/**)",
+      "Read(//Users/apple/.cache/**)",
+      "Bash(~/.npm/_npx/1323dbbc85759269/node_modules/.bin/electron *)",
+      "Bash(ELECTRON_MIRROR=\"https://npmmirror.com/mirrors/electron/\" npm install electron --prefer-online)",
+      "Bash(du -sh node_modules/electron/)",
+      "Bash(node_modules/.bin/electron .)",
+      "Bash(pkill -f \"electron\")",
+      "Bash(npm run *)",
+      "Bash(pkill -f \"first-cc/node_modules/electron\")"
+    ]
+  }
+}
